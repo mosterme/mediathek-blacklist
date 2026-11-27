@@ -1,10 +1,8 @@
 # MediathekView Blacklist Sorter
 
-A little XSLT stylesheet to sort the Blacklist entries in the MediathekView's settings.xml.
-
-Blacklist entries will be sorted, everything else will just be copied directly to the output.
+A little jq filter to sort the Blacklist entries in the MediathekView's blacklist-rules.json.
 
 ## Usage
 ```
-xsltproc -o mediathek-sorted.xml mediathek-sorter.xsl mediathek.xml
+jq -j -f blacklist-sorter.jq blacklist-rules.json > blacklist-sorted.json
 ```
